@@ -1,0 +1,31 @@
+name: Test the formula
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_run:
+    workflows: ["Follow EdgeFetch releases"]
+    types: [completed]
+
+permissions:
+  contents: read
+
+jobs:
+  install:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-latest, ubuntu-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v5
+      - name: Install and run
+        run: |
+          export PATH="/home/linuxbrew/.linuxbrew/bin:$PATH"
+          brew tap-new --no-git test/tap
+          cp Formula/edgefetch.rb "$(brew --repository)/Library/Taps/test/homebrew-tap/Formula/"
+          brew install test/tap/edgefetch
+          brew test test/tap/edgefetch
+          edgefetch doctor || true
+          edgefetch scrape https://example.com | grep -i "documentation examples"

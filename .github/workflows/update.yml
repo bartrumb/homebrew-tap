@@ -1,0 +1,29 @@
+name: Follow EdgeFetch releases
+
+on:
+  schedule:
+    - cron: "17 */6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency: update
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - name: Write the formula for the latest release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: ./update.sh
+      - name: Commit if it changed
+        run: |
+          git diff --quiet -- Formula && exit 0
+          version=$(sed -n 's/^  version "\(.*\)"/\1/p' Formula/edgefetch.rb)
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "edgefetch $version" -- Formula/edgefetch.rb
+          git push

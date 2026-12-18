@@ -1,26 +1,26 @@
 class Edgefetch < Formula
   desc "Self-hosted polite web scraping, search, and MCP server for AI agents"
   homepage "https://edgefetch.dev"
-  version "2.7.1"
+  version "2.9.3"
   license "MIT"
 
   on_macos do
     if Hardware::CPU.arm?
-      url "https://github.com/bartrumb/edgefetch/releases/download/v2.7.1/edgefetch_2.7.1_darwin_arm64.tar.gz"
-      sha256 "0847dd5ed9eec723e607fd70b2fdb1288d1716abea2b06c978709a5357c39c87"
+      url "https://github.com/bartrumb/edgefetch/releases/download/v2.9.3/edgefetch_2.9.3_darwin_arm64.tar.gz"
+      sha256 "16e014efab1db56103dc88d24105b32ed7792e4611eee8e6212fd2387558a3c2"
     else
-      url "https://github.com/bartrumb/edgefetch/releases/download/v2.7.1/edgefetch_2.7.1_darwin_amd64.tar.gz"
-      sha256 "e15c798e53f023b99b0940108058a3f77938f2072357b5b1181c1918fbd30342"
+      url "https://github.com/bartrumb/edgefetch/releases/download/v2.9.3/edgefetch_2.9.3_darwin_amd64.tar.gz"
+      sha256 "6eae75e0f30f19a5962725bf911217109c5e018e2680fe562f2e5ece476f7402"
     end
   end
 
   on_linux do
     if Hardware::CPU.arm?
-      url "https://github.com/bartrumb/edgefetch/releases/download/v2.7.1/edgefetch_2.7.1_linux_arm64.tar.gz"
-      sha256 "ff1a95d037782f11267e80baae747393a2f7be4e6afb9e25233c4133139080c4"
+      url "https://github.com/bartrumb/edgefetch/releases/download/v2.9.3/edgefetch_2.9.3_linux_arm64.tar.gz"
+      sha256 "b52946f06929a32d9d45aab756338907a1ffb18194d0c292c6d5c06f317100e2"
     else
-      url "https://github.com/bartrumb/edgefetch/releases/download/v2.7.1/edgefetch_2.7.1_linux_amd64.tar.gz"
-      sha256 "8c15b6d5ede1a9b87e37bfe7854e6a32041ddccefa0f9dcd24bfbfb51d672c11"
+      url "https://github.com/bartrumb/edgefetch/releases/download/v2.9.3/edgefetch_2.9.3_linux_amd64.tar.gz"
+      sha256 "23ff47c0e839f9d73e5e50d39d09c2d631c3ef48a0735263c9492aad0411701f"
     end
   end
 
@@ -29,6 +29,6 @@ class Edgefetch < Formula
   end
 
   test do
-    assert_match "2.7.1", shell_output("#{bin}/edgefetch --version")
+    assert_match version.to_s, shell_output("#{bin}/edgefetch --version")
   end
 end

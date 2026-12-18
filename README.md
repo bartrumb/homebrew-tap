@@ -22,4 +22,6 @@ edgefetch doctor
 edgefetch install-mcp
 ```
 
-All archives are SHA-256 pinned from the Ed25519-signed and GitHub SLSA-attested release on [`bartrumb/edgefetch`](https://github.com/bartrumb/edgefetch/releases/tag/v2.7.0).
+## How it stays current
+
+A workflow checks for a new EdgeFetch release every six hours. It downloads the archives, checks them against the release's `checksums.txt` and its GitHub build attestation, and writes the new formula with `update.sh`. Another workflow then installs it on macOS and Linux and reads a page with it.

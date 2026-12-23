@@ -1,26 +1,26 @@
 class Edgefetch < Formula
   desc "Self-hosted polite web scraping, search, and MCP server for AI agents"
   homepage "https://edgefetch.dev"
-  version "2.9.3"
+  version "2.9.5"
   license "MIT"
 
   on_macos do
     if Hardware::CPU.arm?
-      url "https://github.com/bartrumb/edgefetch/releases/download/v2.9.3/edgefetch_2.9.3_darwin_arm64.tar.gz"
-      sha256 "16e014efab1db56103dc88d24105b32ed7792e4611eee8e6212fd2387558a3c2"
+      url "https://github.com/bartrumb/edgefetch/releases/download/v2.9.5/edgefetch_2.9.5_darwin_arm64.tar.gz"
+      sha256 "5b1658e3aca04001070ef35da46f3a81bdd8800fddcf6631975b03859b348dfd"
     else
-      url "https://github.com/bartrumb/edgefetch/releases/download/v2.9.3/edgefetch_2.9.3_darwin_amd64.tar.gz"
-      sha256 "6eae75e0f30f19a5962725bf911217109c5e018e2680fe562f2e5ece476f7402"
+      url "https://github.com/bartrumb/edgefetch/releases/download/v2.9.5/edgefetch_2.9.5_darwin_amd64.tar.gz"
+      sha256 "7ea97bd285ea4911b3183a857bfc5083fe5b072f2b884e5cf45662ad60eaa290"
     end
   end
 
   on_linux do
     if Hardware::CPU.arm?
-      url "https://github.com/bartrumb/edgefetch/releases/download/v2.9.3/edgefetch_2.9.3_linux_arm64.tar.gz"
-      sha256 "b52946f06929a32d9d45aab756338907a1ffb18194d0c292c6d5c06f317100e2"
+      url "https://github.com/bartrumb/edgefetch/releases/download/v2.9.5/edgefetch_2.9.5_linux_arm64.tar.gz"
+      sha256 "d0e13e9b15879a71dc682d73d97061e5f17672beb4689c914da28af87a7297ca"
     else
-      url "https://github.com/bartrumb/edgefetch/releases/download/v2.9.3/edgefetch_2.9.3_linux_amd64.tar.gz"
-      sha256 "23ff47c0e839f9d73e5e50d39d09c2d631c3ef48a0735263c9492aad0411701f"
+      url "https://github.com/bartrumb/edgefetch/releases/download/v2.9.5/edgefetch_2.9.5_linux_amd64.tar.gz"
+      sha256 "1b282df8a49c8c2b62250129c41175936a57e83df56c04d8d1c12fd4f20b869c"
     end
   end
 
